@@ -112,11 +112,17 @@ class ParallelExecutor(execution: Execution, context:Context) extends Executor {
             tasks
         }
 
+        // github-643: Do not register the callbacks for detecting the first completed task on the thread pool, since
+        // the thread pool might already be shut down when the callbacks are executed
+        def firstCompleted(tasks:Seq[Future[Option[TargetResult]]]) : Future[Option[TargetResult]] = {
+            Future.firstCompletedOf(tasks)(ThreadUtils.callingThreadExecutionContext)
+        }
+
         @tailrec
         def wait(tasks:Seq[Future[Option[TargetResult]]]) : Unit = {
             val runningTasks = tasks.filter(!_.isCompleted)
             if (runningTasks.nonEmpty) {
-                val next = Future.firstCompletedOf(runningTasks)
+                val next = firstCompleted(runningTasks)
                 Await.ready(next, Duration.Inf)
                 wait(tasks.filter(!_.isCompleted))
             }
@@ -127,7 +133,7 @@ class ParallelExecutor(execution: Execution, context:Context) extends Executor {
             // First wait for tasks
             val (finishedTasks,runningTasks) = tasks.partition(_.isCompleted)
             if (finishedTasks.isEmpty && runningTasks.nonEmpty) {
-                val next = Future.firstCompletedOf(runningTasks)
+                val next = firstCompleted(runningTasks)
                 Await.ready(next, Duration.Inf)
             }
 

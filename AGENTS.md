@@ -78,7 +78,7 @@ Notes:
 # Run all tests of one module (dependencies must be installed in the local Maven repo)
 mvn test -pl flowman-spec -Ddockerfile.skip -Dgpg.skip
 
-# Run a single ScalaTest suite
+# Run a single ScalaTest suite (multiple suites are separated by commas)
 mvn test -pl flowman-spec -Dsuites='com.dimajix.flowman.spec.mapping.DistinctMappingTest' -Ddockerfile.skip -Dgpg.skip
 ```
 
@@ -135,9 +135,24 @@ mvn test -pl flowman-spec -Dsuites='com.dimajix.flowman.spec.mapping.DistinctMap
 * Add a short entry to the topmost version section in `CHANGELOG.md` (and `docs/releases.md` where applicable).
 * Docs build: `cd docs && make clean html` (requires Python 3.10+ and Poetry).
 
+## Workflow for Bugs and Features
+
+1. **Create a GitHub issue first** in `dimajix/flowman` (via `gh issue create`) describing the problem, its cause and
+   the proposed fix. Use the `bug` or `enhancement` label and the milestone of the target version
+   (e.g. `Version 1.3` on `branch-1.3`).
+2. **Create a working branch** off the target branch (e.g. `branch-1.3` or `main`), named after the issue(s):
+   `github-<issue>-<short-description>` (e.g. `github-643-644-parallel-execution`). Never work directly on `main` or
+   on a `branch-<major>.<minor>` maintenance branch.
+3. **Implement the fix** together with a unit test reproducing the problem, and add a `CHANGELOG.md` entry referencing
+   the issue (`* github-<issue>: <description>`).
+4. **Do not commit or push** — leave the changes uncommitted so that the maintainer can review them first. Only commit
+   after explicit approval.
+5. **Merge back** the working branch into its target branch only after review and explicit approval.
+
 ## Git & Repository Hygiene
 
 * Main branch is `main`; maintenance branches are `branch-<major>.<minor>` (e.g. `branch-1.3`).
-* Reference GitHub issues in commit messages with `Fixes #<issue>` where applicable.
+* Commit messages start with the GitHub issue: `github-<issue> <Summary>` (e.g. `github-515 Fix documentation of
+  JoinMapping`). Add `Fixes #<issue>` where applicable.
 * Never commit local/generated artifacts or secrets: `target/`, `metastore_db/`, `spark-warehouse/`, `derby.log`,
   `.flattened-pom.xml`, `.idea/`, credential files (e.g. `azure-creds.txt`) or local config files in the repo root.

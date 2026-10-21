@@ -25,6 +25,7 @@ import java.util.concurrent.TimeUnit
 import scala.collection.parallel.TaskSupport
 import scala.concurrent.Await
 import scala.concurrent.ExecutionContext
+import scala.concurrent.ExecutionContextExecutor
 import scala.concurrent.Future
 import scala.concurrent.duration.Duration
 import scala.concurrent.forkjoin.ForkJoinPool
@@ -49,6 +50,16 @@ object ThreadUtils {
         override def uncaughtException(thread: Thread, throwable: Throwable): Unit = {
             logger.error("Uncaught exception: ", throwable)
         }
+    }
+
+    /**
+     * An ExecutionContext which directly runs all tasks in the calling thread. This is useful for short callbacks
+     * which should not be scheduled on a thread pool (which might already be shut down). Note that Scala 2.13
+     * provides ExecutionContext.parasitic for the same purpose.
+     */
+    val callingThreadExecutionContext: ExecutionContextExecutor = new ExecutionContextExecutor {
+        override def execute(runnable: Runnable): Unit = runnable.run()
+        override def reportFailure(cause: Throwable): Unit = logger.error("Uncaught exception: ", cause)
     }
 
     /**

@@ -32,6 +32,8 @@ changes over time.
 
 ### Version 1.3.7
 
+* github-643: Parallel execution of multiple targets prints RejectedExecutionException
+* github-644: Parallel execution of multiple job instances fails in CREATE phase and ignores first/last cycle
 * Upgrade Spark to 3.5.6
 
 

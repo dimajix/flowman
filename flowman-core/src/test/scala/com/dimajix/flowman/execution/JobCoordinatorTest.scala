@@ -18,6 +18,8 @@ package com.dimajix.flowman.execution
 
 import java.time.Instant
 
+import scala.collection.mutable
+
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
@@ -203,6 +205,77 @@ class JobCoordinatorTest extends AnyFlatSpec with Matchers with MockFactory with
 
         val coord = new JobCoordinator(session)
         coord.execute(job, Lifecycle.ofPhase(Phase.VERIFY), job.parseArguments(Map("pdate:start" -> "2022-11-01", "pdate:end" -> "2022-11-11"))) should be(Status.SUCCESS)
+
+        session.shutdown()
+    }
+
+    it should "execute the first and last instance on their own in parallel execution (github-644)" in {
+        val firstTarget = mock[Target]
+        val midTarget = mock[Target]
+        val lastTarget = mock[Target]
+        val targetP = mock[Prototype[Target]]
+        val project = Project(
+            "project",
+            targets = Map("some_target" -> targetP)
+        )
+        val session = Session.builder().withProject(project).withSparkSession(spark).build()
+        val context = session.getContext(project)
+        val job = Job(
+            Job.Properties(context),
+            targets = Seq(TargetIdentifier("some_target")),
+            parameters = Seq(
+                Job.Parameter("pdate", DateType)
+            ),
+            executions = Seq(
+                Job.Execution(Phase.VALIDATE, CyclePolicy.NEVER),
+                Job.Execution(Phase.CREATE, CyclePolicy.FIRST),
+                Job.Execution(Phase.BUILD, CyclePolicy.ALWAYS),
+                Job.Execution(Phase.VERIFY, CyclePolicy.LAST)
+            )
+        )
+
+        // Record the order of all executed phases
+        val events = mutable.ListBuffer[String]()
+        def record(name:String, target:Target, phase:Phase, sleep:Long=0) : TargetResult = {
+            val start = Instant.now()
+            Thread.sleep(sleep)
+            events.synchronized(events += s"$name:$phase")
+            TargetResult(target, phase, Status.SUCCESS, start)
+        }
+
+        (targetP.instantiate _).expects(*, *).atLeastTwice().onCall { (ctx, _) =>
+            val pdate = ctx.environment.get("pdate").get
+            if (pdate == DateType.parse("2022-11-01"))
+                firstTarget
+            else if (pdate == DateType.parse("2022-11-10"))
+                lastTarget
+            else
+                midTarget
+        }
+        Seq(firstTarget, midTarget, lastTarget).foreach { target =>
+            (target.name _).expects().anyNumberOfTimes().returns("some_target")
+            (target.identifier _).expects().anyNumberOfTimes().returns(TargetIdentifier("some_target"))
+            (target.before _).expects().anyNumberOfTimes().returns(Seq())
+            (target.after _).expects().anyNumberOfTimes().returns(Seq())
+            (target.phases _).expects().anyNumberOfTimes().returns(Set(Phase.VALIDATE, Phase.CREATE, Phase.BUILD, Phase.VERIFY))
+            (target.metadata _).expects().anyNumberOfTimes().returns(Metadata(name = "some_target", kind = "target", category = "target"))
+            (target.requires _).expects(*).anyNumberOfTimes().returns(Set())
+            (target.provides _).expects(*).anyNumberOfTimes().returns(Set())
+            (target.digest _).expects(*).anyNumberOfTimes().onCall((phase:Phase) => TargetDigest("default", "project", "some_target", phase))
+            (target.dirty _).expects(*, *).anyNumberOfTimes().returns(Yes)
+        }
+        (firstTarget.execute _).expects(*, Phase.CREATE).onCall((_:Execution, p:Phase) => record("first", firstTarget, p, 100))
+        (firstTarget.execute _).expects(*, Phase.BUILD).onCall((_:Execution, p:Phase) => record("first", firstTarget, p, 100))
+        (midTarget.execute _).expects(*, Phase.BUILD).onCall((_:Execution, p:Phase) => record("mid", midTarget, p, 100)).repeated(8)
+        (lastTarget.execute _).expects(*, Phase.BUILD).onCall((_:Execution, p:Phase) => record("last", lastTarget, p))
+        (lastTarget.execute _).expects(*, Phase.VERIFY).onCall((_:Execution, p:Phase) => record("last", lastTarget, p))
+
+        val coord = new JobCoordinator(session, parallelism = 4)
+        coord.execute(job, Lifecycle.ofPhase(Phase.VERIFY), job.parseArguments(Map("pdate:start" -> "2022-11-01", "pdate:end" -> "2022-11-11"))) should be(Status.SUCCESS)
+
+        events.take(2) should be (Seq("first:CREATE", "first:BUILD"))
+        events.slice(2, 10) should be (Seq.fill(8)("mid:BUILD"))
+        events.drop(10) should be (Seq("last:BUILD", "last:VERIFY"))
 
         session.shutdown()
     }

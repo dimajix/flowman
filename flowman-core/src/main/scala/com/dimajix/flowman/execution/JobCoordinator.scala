@@ -39,9 +39,20 @@ class JobCoordinator(session:Session, force:Boolean=false, keepGoing:Boolean=fal
     }
 
     private def executeParallel(job: Job, args: Map[String, FieldValue], lifecycle: Seq[Phase], targets:Seq[Regex], dirtyTargets:Seq[Regex]): Status = {
-        val instances = interpolate(job, args)
-        Status.parallelOfAll(instances.toSeq, parallelism, keepGoing = keepGoing, prefix = "JobExecution") { case(args,first,last) =>
-            executeInstance(job, args, lifecycle, targets, dirtyTargets, first, last)
+        val instances = interpolate(job, args).toSeq
+
+        // github-644: The first and the last instance are executed on their own. This ensures that phases like CREATE
+        // are not executed concurrently for the same targets and that "cycle: first/last" work as expected.
+        val groups =
+            if (instances.size <= 2)
+                instances.map(Seq(_))
+            else
+                Seq(Seq(instances.head), instances.slice(1, instances.size - 1), Seq(instances.last))
+
+        Status.ofAll(groups, keepGoing = keepGoing) { group =>
+            Status.parallelOfAll(group, parallelism, keepGoing = keepGoing, prefix = "JobExecution") { case(args,first,last) =>
+                executeInstance(job, args, lifecycle, targets, dirtyTargets, first, last)
+            }
         }
     }
 

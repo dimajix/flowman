@@ -116,13 +116,6 @@
             <groupId>com.azure</groupId>
             <artifactId>azure-security-keyvault-secrets</artifactId>
             <version>${azure-security-keyvault-secrets.version}</version>
-
-            <exclusions>
-                <exclusion>
-                    <groupId>io.netty</groupId>
-                    <artifactId>${netty-all.exclusion}</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <dependency>

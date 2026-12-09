@@ -163,10 +163,7 @@ class SqlBuilderTest extends AnyFlatSpec with Matchers with LocalSparkSession {
               |WHERE x.col_1 = '67'""".stripMargin)
         val sql3 = new SqlBuilder(df3.queryExecution.analyzed).toSQL
         noException shouldBe thrownBy(spark.sql(sql3))
-        if (spark.version < "3.2")
-            sql3 should be("SELECT concat(CAST(`col_0` AS STRING), `col_1`) AS `concat(CAST(col_0 AS STRING), col_1)` FROM `default`.`sql_builder_table` UNION ALL SELECT concat(CAST(`col_0` AS STRING), `col_1`) AS `concat(CAST(col_0 AS STRING), col_1)` FROM `default`.`sql_builder_table` WHERE (`col_1` = '67')")
-        else
-            sql3 should be("SELECT concat(CAST(`col_0` AS STRING), `col_1`) AS `concat(col_0, col_1)` FROM `default`.`sql_builder_table` UNION ALL SELECT concat(CAST(`col_0` AS STRING), `col_1`) AS `concat(col_0, col_1)` FROM `default`.`sql_builder_table` WHERE (`col_1` = '67')")
+        sql3 should be("SELECT concat(CAST(`col_0` AS STRING), `col_1`) AS `concat(col_0, col_1)` FROM `default`.`sql_builder_table` UNION ALL SELECT concat(CAST(`col_0` AS STRING), `col_1`) AS `concat(col_0, col_1)` FROM `default`.`sql_builder_table` WHERE (`col_1` = '67')")
     })
 
     it should "support UNIONs with one attribute name" in (if (hiveSupported) {
@@ -403,10 +400,7 @@ class SqlBuilderTest extends AnyFlatSpec with Matchers with LocalSparkSession {
               |""".stripMargin)
         val sql8 = new SqlBuilder(df8.queryExecution.analyzed).toSQL
         noException shouldBe thrownBy(spark.sql(sql8))
-        if (spark.version < "3.2")
-            sql8 should be ("SELECT `gen_attr_0` AS `col_1`, sum(CAST(`gen_attr_2` AS BIGINT)) AS `sum` FROM (SELECT `col_0` AS `gen_attr_2`, `col_1` AS `gen_attr_0`, `ts` AS `gen_attr_3` FROM `default`.`sql_builder_table`) AS `gen_subquery_0` GROUP BY `gen_attr_0`")
-        else
-            sql8 should be ("SELECT `gen_attr_0` AS `col_1`, sum(`gen_attr_2`) AS `sum` FROM (SELECT `col_0` AS `gen_attr_2`, `col_1` AS `gen_attr_0`, `ts` AS `gen_attr_3` FROM `default`.`sql_builder_table`) AS `gen_subquery_0` GROUP BY `gen_attr_0`")
+        sql8 should be ("SELECT `gen_attr_0` AS `col_1`, sum(`gen_attr_2`) AS `sum` FROM (SELECT `col_0` AS `gen_attr_2`, `col_1` AS `gen_attr_0`, `ts` AS `gen_attr_3` FROM `default`.`sql_builder_table`) AS `gen_subquery_0` GROUP BY `gen_attr_0`")
 
     })
 
@@ -421,10 +415,7 @@ class SqlBuilderTest extends AnyFlatSpec with Matchers with LocalSparkSession {
               |""".stripMargin)
         val sql8 = new SqlBuilder(df8.queryExecution.analyzed).toSQL
         noException shouldBe thrownBy(spark.sql(sql8))
-        if (spark.version < "3.2")
-            sql8 should be ("SELECT `gen_attr_0` AS `col_1`, sum(CAST(`gen_attr_2` AS BIGINT)) AS `sum` FROM (SELECT `col_0` AS `gen_attr_2`, `col_1` AS `gen_attr_0`, `ts` AS `gen_attr_3` FROM `default`.`sql_builder_table`) AS `gen_subquery_0` GROUP BY `gen_attr_0`")
-        else
-            sql8 should be ("SELECT `gen_attr_0` AS `col_1`, sum(`gen_attr_2`) AS `sum` FROM (SELECT `col_0` AS `gen_attr_2`, `col_1` AS `gen_attr_0`, `ts` AS `gen_attr_3` FROM `default`.`sql_builder_table`) AS `gen_subquery_0` GROUP BY `gen_attr_0`")
+        sql8 should be ("SELECT `gen_attr_0` AS `col_1`, sum(`gen_attr_2`) AS `sum` FROM (SELECT `col_0` AS `gen_attr_2`, `col_1` AS `gen_attr_0`, `ts` AS `gen_attr_3` FROM `default`.`sql_builder_table`) AS `gen_subquery_0` GROUP BY `gen_attr_0`")
     })
 
     it should "support sort ordering" in (if (hiveSupported) {

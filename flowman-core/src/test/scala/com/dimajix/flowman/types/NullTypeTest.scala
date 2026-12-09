@@ -16,7 +16,6 @@
 
 package com.dimajix.flowman.types
 
-import org.apache.spark.SPARK_VERSION
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
@@ -45,9 +44,6 @@ class NullTypeTest extends AnyFlatSpec with Matchers {
     it should "provide the correct SQL type" in {
         NullType.typeName should be ("null")
         NullType.sqlType should be ("NULL")
-        if (SPARK_VERSION >= "3.2")
-            NullType.sparkType.sql should be ("VOID")
-        else
-            NullType.sparkType.sql should be ("NULL")
+        NullType.sparkType.sql should be ("VOID")
     }
 }

@@ -68,10 +68,6 @@
         </dependency>
         <dependency>
             <groupId>com.dimajix.flowman</groupId>
-            <artifactId>flowman-scalatest-compat</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.dimajix.flowman</groupId>
             <artifactId>flowman-spark-testing</artifactId>
         </dependency>
 

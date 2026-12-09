@@ -48,7 +48,7 @@ want, you can simply disable the Plugin via `skipTests`
 With these settings you can deploy to a different (local) repository, for example
 
     mvn deploy \
-        -PCDP-7.1 \
+        -Pspark-3.5 \
         -Ddeployment.repository.snapshot-url=https://nexus-snapshots.my-company.net/repository/snapshots \
         -Ddeployment.repository.snapshot-id=nexus-snapshots \
         -DskipStaging \

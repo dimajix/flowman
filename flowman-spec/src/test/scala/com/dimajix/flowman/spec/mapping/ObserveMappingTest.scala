@@ -79,16 +79,12 @@ class ObserveMappingTest extends AnyFlatSpec with Matchers with LocalSparkSessio
 
         val minGauge = session.metrics.findMetric(Selector("min", Map.empty[String,String])).head.asInstanceOf[GaugeMetric]
 
-        if (spark.version >= "3.0") {
-            minGauge.value should be (12.0)
-        }
+        minGauge.value should be (12.0)
         minGauge.name should be ("min")
         minGauge.labels should be (Map("name" -> "observe", "category" -> "mapping", "kind" -> "mapping"))
 
         val countGauge = session.metrics.findMetric(Selector("count", Map.empty[String,String])).head.asInstanceOf[GaugeMetric]
-        if (spark.version >= "3.0") {
-            countGauge.value should be(2.0)
-        }
+        countGauge.value should be(2.0)
         countGauge.name should be("count")
         countGauge.labels should be(Map("name" -> "observe", "category" -> "mapping", "kind" -> "mapping"))
 

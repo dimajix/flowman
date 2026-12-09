@@ -21,7 +21,6 @@ import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
 import com.dimajix.flowman.util.ObjectMapper
-import com.dimajix.spark.SPARK_VERSION_MAJOR
 import com.dimajix.util.DateTimeUtils
 
 
@@ -47,9 +46,6 @@ class CalendarIntervalTypeTest extends AnyFlatSpec with Matchers {
     it should "provide the correct SQL type" in {
         CalendarIntervalType.typeName should be ("calendarinterval")
         CalendarIntervalType.sqlType should be ("CALENDARINTERVAL")
-        if (SPARK_VERSION_MAJOR <= 2)
-            CalendarIntervalType.sparkType.sql should be ("CALENDARINTERVAL")
-        else
-            CalendarIntervalType.sparkType.sql should be ("INTERVAL")
+        CalendarIntervalType.sparkType.sql should be ("INTERVAL")
     }
 }

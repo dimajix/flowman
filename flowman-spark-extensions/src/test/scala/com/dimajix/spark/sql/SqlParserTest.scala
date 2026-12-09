@@ -19,7 +19,6 @@ package com.dimajix.spark.sql
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
-import com.dimajix.spark.SPARK_VERSION
 
 
 class SqlParserTest extends AnyFlatSpec with Matchers {
@@ -88,7 +87,7 @@ class SqlParserTest extends AnyFlatSpec with Matchers {
         deps should be(Set("some_mapping"))
     }
 
-    it should "support escaped names with special characters" in (if (SPARK_VERSION >= "3") {
+    it should "support escaped names with special characters" in {
         val sql =
             """
               |SELECT
@@ -97,5 +96,5 @@ class SqlParserTest extends AnyFlatSpec with Matchers {
               |""".stripMargin
         val deps = SqlParser.resolveDependencies(sql)
         deps should be(Set("prj/some_mapping:`output`"))
-    })
+    }
 }

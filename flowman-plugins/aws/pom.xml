@@ -63,74 +63,7 @@
             </dependencies>
         </profile>
 
-        <profile>
-            <id>hadoop-3.1</id>
-            <properties>
-                <!-- Update AWS SDK from 1.11.271 to 1.11.309 for supporting secrets -->
-                <aws.version>1.11.309</aws.version>
-            </properties>
-            <dependencies>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-core</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-dynamodb</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-kms</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-s3</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-secretsmanager</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-            </dependencies>
-        </profile>
 
-        <profile>
-            <id>hadoop-3.2</id>
-            <properties>
-                <aws.version>1.11.375</aws.version>
-            </properties>
-            <dependencies>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-core</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-dynamodb</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-kms</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-s3</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-secretsmanager</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-            </dependencies>
-        </profile>
 
         <profile>
             <id>hadoop-3.3</id>
@@ -157,82 +90,6 @@
                     <groupId>com.amazonaws</groupId>
                     <artifactId>aws-java-sdk-s3</artifactId>
                     <version>${aws.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-secretsmanager</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-            </dependencies>
-        </profile>
-
-        <profile>
-            <id>EMR-6.12</id>
-            <properties>
-                <aws.version>1.12.490</aws.version>
-            </properties>
-            <dependencies>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-core</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-dynamodb</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-kms</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-s3</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-secretsmanager</artifactId>
-                    <version>${aws.version}</version>
-                </dependency>
-            </dependencies>
-        </profile>
-
-        <profile>
-            <id>synapse-3.3</id>
-            <properties>
-                <aws.version>1.11.1026</aws.version>
-            </properties>
-            <dependencies>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-core</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-dynamodb</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-kms</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
-                </dependency>
-                <dependency>
-                    <groupId>com.amazonaws</groupId>
-                    <artifactId>aws-java-sdk-s3</artifactId>
-                    <version>${aws.version}</version>
-                    <scope>provided</scope>
                 </dependency>
                 <dependency>
                     <groupId>com.amazonaws</groupId>
@@ -280,10 +137,6 @@
         <dependency>
             <groupId>com.dimajix.flowman</groupId>
             <artifactId>flowman-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.dimajix.flowman</groupId>
-            <artifactId>flowman-scalatest-compat</artifactId>
         </dependency>
 
         <dependency>

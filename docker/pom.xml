@@ -22,27 +22,6 @@
 
     <profiles>
         <profile>
-            <id>spark-3.2</id>
-            <properties>
-                <!-- The Spark 3.2 archives continue to have a wrong file name -->
-                <spark-hadoop-archive.version>3.2</spark-hadoop-archive.version>
-            </properties>
-        </profile>
-        <profile>
-            <id>spark-3.3</id>
-            <properties>
-                <!-- The Spark 3.3 archives have a generic Hadoop version-->
-                <spark-hadoop-archive.version>3</spark-hadoop-archive.version>
-            </properties>
-        </profile>
-        <profile>
-            <id>spark-3.4</id>
-            <properties>
-                <!-- The Spark 3.4 archives have a generic Hadoop version-->
-                <spark-hadoop-archive.version>3</spark-hadoop-archive.version>
-            </properties>
-        </profile>
-        <profile>
             <id>spark-3.5</id>
             <activation>
                 <activeByDefault>true</activeByDefault>

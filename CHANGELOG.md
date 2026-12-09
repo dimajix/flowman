@@ -21,6 +21,10 @@ Breaking changes will be documented in this changelog file for each version.
 ## Version 1.4.0 (upcoming)
 * Remove support for Spark 2.x
 * Remove support for Hadoop 2.x
+* Remove support for Spark 3.0 - 3.4
+* Remove support for Hadoop 3.1 and 3.2
+* Remove build profiles for Cloudera CDP 7.1, AWS EMR 6.12 and Azure Synapse 3.3
+* Remove artifact `flowman-scalatest-compat`, which was only required for Scala 2.11
 
 
 ## Version 1.3.6 (upcoming)

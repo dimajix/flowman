@@ -29,7 +29,7 @@ import com.dimajix.spark.testing.LocalSparkSession
 
 
 class AvroRelationTest extends AnyFlatSpec with Matchers with LocalSparkSession {
-    "An Avro Hive Table" should "be writeable" in (if (hiveSupported && spark.version >= "2.4") {
+    "An Avro Hive Table" should "be writeable" in (if (hiveSupported) {
         val spark = this.spark
         import spark.implicits._
 

@@ -29,7 +29,6 @@ import com.dimajix.flowman.model.MappingIdentifier
 import com.dimajix.flowman.model.MappingOutputIdentifier
 import com.dimajix.flowman.model.Module
 import com.dimajix.flowman.{types => ftypes}
-import com.dimajix.spark.SPARK_VERSION
 import com.dimajix.spark.testing.LocalSparkSession
 
 
@@ -147,7 +146,7 @@ class SqlMappingTest extends AnyFlatSpec with Matchers with LocalSparkSession {
         session.shutdown()
     }
 
-    it should "support projects and outputs" in (if (SPARK_VERSION >= "3") {
+    it should "support projects and outputs" in {
         val sql =
             """
               |SELECT
@@ -181,7 +180,7 @@ class SqlMappingTest extends AnyFlatSpec with Matchers with LocalSparkSession {
         )))
 
         session.shutdown()
-    })
+    }
 
     "Dependencies" should "be correct" in {
         val spec =

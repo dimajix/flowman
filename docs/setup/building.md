@@ -113,19 +113,8 @@ as follows:
 Note that using profiles is the preferred way, as this guarantees that also dependencies are selected
 using the correct version. The following profiles are available:
 
-* spark-3.0
-* spark-3.1
-* spark-3.2
-* spark-3.3
-* spark-3.4
 * spark-3.5
-* hadoop-3.1
-* hadoop-3.2
 * hadoop-3.3
-* EMR-6.12
-* synapse-3.3
-* CDP-7.1-spark-3.2
-* CDP-7.1-spark-3.3
 
 With these profiles it is easy to build Flowman to match your environment. 
 
@@ -142,68 +131,9 @@ mvn install -Djava.version=1.8
 
 ### Building for Open Source Hadoop and Spark
 
-#### Spark 3.0 and Hadoop 3.1
-```shell
-mvn clean install -Pspark-3.0 -Phadoop-3.1 -DskipTests
-```
-
-#### Spark 3.0 and Hadoop 3.2
-```shell
-mvn clean install -Pspark-3.0 -Phadoop-3.2 -DskipTests
-```
-
-#### Spark 3.1 and Hadoop 3.2
-```shell
-mvn clean install -Pspark-3.1 -Phadoop-3.2 -DskipTests
-```
-
-#### Spark 3.2 and Hadoop 3.3
-```shell
-mvn clean install -Pspark-3.2 -Phadoop-3.3 -Phadoop.version=3.3.1 -DskipTests
-```
-
-#### Spark 3.3 and Hadoop 3.3
-```shell
-mvn clean install -Pspark-3.3 -Phadoop-3.3 -Phadoop.version=3.3.2 -DskipTests
-```
-
-#### Spark 3.4 and Hadoop 3.3
-```shell
-mvn clean install -Pspark-3.4 -Phadoop-3.3 -Phadoop.version=3.3.4 -DskipTests
-```
-
 #### Spark 3.5 and Hadoop 3.3
 ```shell
-mvn clean install -Pspark-3.5 -Phadoop-3.3 -Phadoop.version=3.3.4 -DskipTests
-```
-
-
-### Building for Cloudera
-
-The Maven project also contains preconfigured profiles for Cloudera CDP 7.1 and also supports
-optional Spark 3.2 and Spark 3.3 parcels for CDP 7.1:
-
-```shell
-mvn clean install -PCDP-7.1-spark-3.2 -DskipTests
-```
-
-```shell
-mvn clean install -PCDP-7.1-spark-3.3 -DskipTests
-```
-
-### Building for AWS EMR
-
-The Maven project also contains preconfigured profiles for AWS EMR 6.12. Note that you should use Java 8 for building,
-since EMR will use Java 8 per default.
-```shell
-mvn clean install -PEMR-6.12 -DskipTests
-```
-
-### Building for Azure Synapse
-Flowman also provides a build profile for Azure Synapse 3.3. Note that you should use Java 8 for building,
-since Synapse will use Java 8 per default.
-```shell
-mvn clean install -Psynapase-3.3 -DskipTests
+mvn clean install -Pspark-3.5 -Phadoop-3.3 -Dhadoop.version=3.3.4 -DskipTests
 ```
 
 

@@ -484,12 +484,6 @@
             </dependency>
             <dependency>
                 <groupId>com.dimajix.flowman</groupId>
-                <artifactId>flowman-scalatest-compat</artifactId>
-                <version>${flowman.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>com.dimajix.flowman</groupId>
                 <artifactId>flowman-spark-testing</artifactId>
                 <version>${flowman.version}</version>
                 <scope>test</scope>

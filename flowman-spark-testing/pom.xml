@@ -34,11 +34,6 @@
             <artifactId>flowman-spark-dependencies</artifactId>
             <type>pom</type>
         </dependency>
-        <dependency>
-            <groupId>com.dimajix.flowman</groupId>
-            <artifactId>flowman-scalatest-compat</artifactId>
-            <scope>compile</scope>
-        </dependency>
 
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>

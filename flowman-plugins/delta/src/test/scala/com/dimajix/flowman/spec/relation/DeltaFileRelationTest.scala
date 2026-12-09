@@ -56,7 +56,6 @@ import com.dimajix.flowman.spec.schema.InlineSchema
 import com.dimajix.flowman.types.Field
 import com.dimajix.flowman.types.SingleValue
 import com.dimajix.flowman.{types => ftypes}
-import com.dimajix.spark.SPARK_VERSION
 import com.dimajix.spark.sql.streaming.StreamingUtils
 import com.dimajix.spark.testing.LocalSparkSession
 import com.dimajix.spark.testing.QueryTest
@@ -476,7 +475,7 @@ class DeltaFileRelationTest extends AnyFlatSpec with Matchers with LocalSparkSes
         session.shutdown()
     }
 
-    it should "support more than one partition columns" in { if (SPARK_VERSION >= "3.1.0") {
+    it should "support more than one partition columns" in {
         val session = Session.builder()
             .withSparkSession(spark)
             .build()
@@ -558,7 +557,7 @@ class DeltaFileRelationTest extends AnyFlatSpec with Matchers with LocalSparkSes
         relation.loaded(execution, Map("part2" -> SingleValue("c"))) should be(No)
 
         session.shutdown()
-    }}
+    }
 
     it should "support partition columns already present in the schema" in {
         val session = Session.builder().withSparkSession(spark).build()

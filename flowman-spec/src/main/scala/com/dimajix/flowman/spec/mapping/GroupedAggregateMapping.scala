@@ -116,11 +116,10 @@ final case class GroupedAggregateMapping(
 
         val allGroupings = performGroupedAggregation(filteredInput, dimensionColumns, groupingColumns)
 
-        // This is a workaround for newer Spark version, which apparently use a different mechanism to derive
-        // grouping-ids than Spark up until 3.1.x. It was changed back in Spark 3.3.1
+        // Spark provides a legacy mode for deriving grouping-ids, which can be enabled explicitly via
+        // "spark.sql.legacy.groupingIdWithAppendedUserGroupBy"
         val legacyMode = input.sparkSession.conf.getOption("spark.sql.legacy.groupingIdWithAppendedUserGroupBy")
-            .map(_.toBoolean)
-            .getOrElse(org.apache.spark.SPARK_VERSION >= "3.2" && org.apache.spark.SPARK_VERSION < "3.3.1")
+            .exists(_.toBoolean)
         val dimensionIndices2 = {
             if (legacyMode)
                 groups.values.flatMap(g => g.dimensions ++ g.filter.map(f => filterNames(filterIndices(f)))).toSeq.distinct.zipWithIndex.toMap
